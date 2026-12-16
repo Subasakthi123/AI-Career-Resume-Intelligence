@@ -203,3 +203,22 @@ h1 {
         0 0 28px rgba(244, 114, 182, 0.20);
     transform: translateY(-3px);
 }
+
+/* Pink and Purple Gradient Buttons */
+
+.stButton > button {
+    background: linear-gradient(90deg, #9333EA, #D946EF, #EC4899) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 20px !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(217, 70, 239, 0.25);
+}
+
+.stButton > button:hover {
+    background: linear-gradient(90deg, #7E22CE, #C026D3, #DB2777) !important;
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.55);
+    transform: translateY(-2px);
+}

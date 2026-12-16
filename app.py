@@ -232,8 +232,15 @@ def individual_analysis():
     # Check whether both inputs are available
     has_resume = bool(st.session_state.extracted_resume_text)
     has_job = bool(job_desc.strip())
+    st.markdown("---")
 
-    if has_resume and has_job:
+    analyze_button = st.button(
+        " Analyze Resume",
+        type="primary",
+        use_container_width=True
+    )
+
+    if analyze_button and has_resume and has_job:
 
         results = analyze_resume(
             st.session_state.extracted_resume_text,
@@ -461,13 +468,19 @@ def individual_analysis():
             "intended for guidance and self-improvement purposes only."
         )
 
-    else:
+    elif analyze_button and not has_resume:
 
-        st.markdown("---")
+        st.warning("Please upload a PDF resume.")
 
-        st.warning(
-            "⚠️ **Awaiting Inputs:** Please upload a resume PDF "
-            "and enter a target job description to view the analysis."
+    elif analyze_button and not has_job:
+
+        st.warning("Please enter a target job description.")
+
+    elif not (has_resume and has_job):
+
+        st.info(
+            "Upload your resume and enter a job description, "
+            "then click Analyze Resume."
         )
 
 
@@ -916,7 +929,8 @@ def bulk_screening():
 # --------------------------------------------------
 
 def main():
-
+        
+    
     # SIDEBAR
 
     with st.sidebar:
@@ -947,7 +961,7 @@ def main():
                 "- JSON – Skills Database"
             )
 
-    # MAIN HEADING
+        # MAIN HEADING
 
     st.title("AI Career & Resume Intelligence Platform")
 
@@ -956,14 +970,14 @@ def main():
         "identify skill gaps, and get actionable career recommendations."
     )
 
-    st.write(
-        "Upload your resume and paste a target job description to begin analysis."
+    st.info(
+        "Upload your resume and paste a target job description "
+        "to begin analysis."
     )
 
     # ANALYSIS MODE SELECTION
 
     st.markdown("### Choose Your Analysis Mode")
-
     analysis_mode = st.radio(
         "Select an option:",
         ["Individual Analysis", "Bulk Screening"],
@@ -972,7 +986,6 @@ def main():
     )
 
     if analysis_mode == "Bulk Screening":
-
         bulk_screening()
 
     else:
@@ -982,4 +995,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
