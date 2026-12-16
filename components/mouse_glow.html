@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    #glow {
+        position: fixed;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(
+            circle,
+            rgba(155, 92, 255, 0.20),
+            rgba(240, 77, 170, 0.10),
+            transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        filter: blur(8px);
+        z-index: 9999;
+    }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<script>
+const glow = document.getElementById("glow");
+
+document.addEventListener("mousemove", (event) => {
+    glow.style.left = event.clientX + "px";
+    glow.style.top = event.clientY + "px";
+});
+</script>
+</body>
+</html>
